@@ -314,6 +314,115 @@ function gameLoop(){
 
 }
 
+/* ==========================================
+   EXTRA TRAFFIC CARS
+   Script.js me add karo
+========================================== */
+
+const laneX = [
+    canvas.width / 2 - 95,
+    canvas.width / 2 - 20,
+    canvas.width / 2 + 55
+];
+
+const trafficCars = [];
+
+const trafficColors = [
+    "#ff0000",
+    "#00aaff",
+    "#ffff00",
+    "#00ff66",
+    "#ffffff",
+    "#ff00ff",
+    "#ff8800"
+];
+
+// Spawn Cars
+function createTraffic(){
+
+    if(!gameRunning) return;
+
+    trafficCars.push({
+
+        x: laneX[Math.floor(Math.random()*3)],
+
+        y: -120,
+
+        width:40,
+
+        height:80,
+
+        speed:speed + Math.random()*5,
+
+        color:trafficColors[
+            Math.floor(Math.random()*trafficColors.length)
+        ]
+
+    });
+
+}
+
+setInterval(createTraffic,700);
+
+// Draw Cars
+function drawTrafficCars(){
+
+    for(let i=trafficCars.length-1;i>=0;i--){
+
+        let c=trafficCars[i];
+
+        c.y+=c.speed;
+
+        // Body
+        ctx.fillStyle=c.color;
+        ctx.fillRect(c.x,c.y,c.width,c.height);
+
+        // Windshield
+        ctx.fillStyle="#222";
+        ctx.fillRect(c.x+6,c.y+8,28,18);
+
+        // Lights
+        ctx.fillStyle="#ffff66";
+        ctx.fillRect(c.x+4,c.y+4,6,6);
+        ctx.fillRect(c.x+30,c.y+4,6,6);
+
+        // Tail Lights
+        ctx.fillStyle="#ff2222";
+        ctx.fillRect(c.x+4,c.y+70,6,6);
+        ctx.fillRect(c.x+30,c.y+70,6,6);
+
+        if(c.y>canvas.height+120){
+
+            trafficCars.splice(i,1);
+
+        }
+
+    }
+
+}
+
+// Collision
+function trafficCollision(){
+
+    for(let c of trafficCars){
+
+        if(
+
+            bike.x < c.x+c.width &&
+            bike.x+bike.width > c.x &&
+            bike.y < c.y+c.height &&
+            bike.y+bike.height > c.y
+
+        ){
+
+            gameOver();
+
+        }
+
+    }
+
+}
+
 /* =====================================
    DARK X RIDER
    SCRIPT.JS PART 3
@@ -453,6 +562,9 @@ document
 //
 // drawTraffic();
 // checkCollision();
+
+drawTrafficCars();
+trafficCollision();
 
 /* =====================================
    DARK X RIDER
