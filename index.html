@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>DARK X RIDER</title>
+
+<meta name="theme-color" content="#111111">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ========================= -->
+<!-- LOADING SCREEN -->
+<!-- ========================= -->
+
+<div id="loadingScreen">
+
+    <div class="loadingBox">
+
+        <h1 class="gameTitle">
+            DARK X RIDER
+        </h1>
+
+        <p class="loadingText">
+            Loading...
+        </p>
+
+        <div class="loadingBar">
+
+            <div id="loadingFill"></div>
+
+        </div>
+
+        <p id="loadingPercent">
+            0%
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- LOBBY -->
+<!-- ========================= -->
+
+<div id="lobby" style="display:none;">
+
+    <h1>DARK X RIDER</h1>
+
+    <div class="menu">
+
+        <button id="playBtn">
+            START GAME
+        </button>
+
+        <button id="settingsBtn">
+            SETTINGS
+        </button>
+
+        <button id="fullscreenBtn">
+            FULL SCREEN
+        </button>
+
+    </div>
+
+    <div class="playerInfo">
+
+        <p>
+            Coins :
+            <span id="coinText">0</span>
+        </p>
+
+        <p>
+            Best Score :
+            <span id="bestScore">0</span>
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- GAME SCREEN -->
+<!-- ========================= -->
+
+<div id="gameScreen" style="display:none;">
+
+    <div id="topBar">
+
+        <div>
+            SCORE :
+            <span id="score">
+                0
+            </span>
+        </div>
+
+        <div>
+            SPEED :
+            <span id="speed">
+                0
+            </span>
+        </div>
+
+        <div>
+            COINS :
+            <span id="coins">
+                0
+            </span>
+        </div>
+
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+       <!-- ========================= -->
+    <!-- GAME OVER -->
+    <!-- ========================= -->
+
+    <div id="gameOver" style="display:none;">
+
+        <h1>GAME OVER</h1>
+
+        <p>
+            Final Score :
+            <span id="finalScore">0</span>
+        </p>
+
+        <p>
+            Coins Earned :
+            <span id="earnedCoins">0</span>
+        </p>
+
+        <button id="restartBtn">
+            RESTART
+        </button>
+
+        <button id="homeBtn">
+            HOME
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ========================= -->
+<!-- AUDIO -->
+<!-- ========================= -->
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="assets/sounds/bgm.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="engineSound" loop preload="auto">
+    <source src="assets/sounds/engine.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="crashSound" preload="auto">
+    <source src="assets/sounds/crash.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="buttonSound" preload="auto">
+    <source src="assets/sounds/button.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+
+</body>
+</html> 
