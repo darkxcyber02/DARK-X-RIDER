@@ -1,0 +1,387 @@
+/* ===================================
+   DARK X RIDER
+   STYLE.CSS PART 1
+=================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#111;
+    font-family:Arial,Helvetica,sans-serif;
+    color:#fff;
+    touch-action:none;
+}
+
+body{
+    position:relative;
+}
+
+/* ==========================
+   LOADING SCREEN
+========================== */
+
+#loadingScreen{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(#101010,#1f1f1f);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+}
+
+.loadingBox{
+    width:90%;
+    max-width:420px;
+    text-align:center;
+}
+
+.gameTitle{
+    font-size:42px;
+    font-weight:bold;
+    color:#00ff99;
+    letter-spacing:3px;
+    margin-bottom:25px;
+}
+
+.loadingText{
+    font-size:18px;
+    margin-bottom:20px;
+}
+
+.loadingBar{
+    width:100%;
+    height:18px;
+    background:#2a2a2a;
+    border-radius:30px;
+    overflow:hidden;
+}
+
+#loadingFill{
+    width:0%;
+    height:100%;
+    background:#00ff99;
+    transition:width .2s linear;
+}
+
+#loadingPercent{
+    margin-top:15px;
+    font-size:18px;
+}
+
+/* ==========================
+   LOBBY
+========================== */
+
+#lobby{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:#181818;
+}
+
+#lobby h1{
+    font-size:40px;
+    margin-bottom:30px;
+    color:#00ff99;
+}
+
+.menu{
+    width:90%;
+    max-width:350px;
+}
+
+.menu button{
+    width:100%;
+    padding:16px;
+    margin:10px 0;
+    border:none;
+    border-radius:12px;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    background:#00ff99;
+    color:#111;
+}
+
+.playerInfo{
+    margin-top:35px;
+    font-size:20px;
+    text-align:center;
+}
+
+.playerInfo p{
+    margin:8px 0;
+}
+
+/* ===================================
+   DARK X RIDER
+   STYLE.CSS PART 2
+=================================== */
+
+/* ==========================
+   GAME SCREEN
+========================== */
+
+#gameScreen{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#111;
+    touch-action:none;
+}
+
+#gameCanvas{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    display:block;
+    background:#87ceeb;
+    z-index:1;
+    touch-action:none;
+}
+
+/* ==========================
+   TOP GAME HUD
+========================== */
+
+#topBar{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    min-height:60px;
+    padding:12px 15px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    background:linear-gradient(
+        to bottom,
+        rgba(0,0,0,.75),
+        rgba(0,0,0,.15)
+    );
+
+    color:#fff;
+    font-size:16px;
+    font-weight:bold;
+
+    z-index:20;
+    pointer-events:none;
+}
+
+#score,
+#speed{
+    color:#fff;
+}
+
+#coins{
+    color:#ffd700;
+}
+
+/* ==========================
+   GAME OVER SCREEN
+========================== */
+
+#gameOver{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:rgba(0,0,0,.88);
+
+    text-align:center;
+    z-index:100;
+}
+
+#gameOver h1{
+    font-size:48px;
+    margin-bottom:25px;
+    color:#ff3b3b;
+}
+
+#gameOver p{
+    margin:7px 0;
+    font-size:22px;
+    font-weight:bold;
+}
+
+#finalScore{
+    color:#fff;
+}
+
+#earnedCoins{
+    color:#ffd700;
+}
+
+#gameOver button{
+    width:80%;
+    max-width:320px;
+
+    padding:15px;
+    margin-top:15px;
+
+    border:none;
+    outline:none;
+    border-radius:12px;
+
+    background:#00ff99;
+    color:#111;
+
+    font-size:19px;
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+#gameOver button:active{
+    transform:scale(.96);
+}
+
+/* ==========================
+   BUTTON EFFECTS
+========================== */
+
+button{
+    -webkit-user-select:none;
+    user-select:none;
+    touch-action:manipulation;
+}
+
+button:active{
+    transform:scale(.96);
+}
+
+#playBtn{
+    background:#00ff99;
+}
+
+#settingsBtn{
+    background:#fff;
+}
+
+#fullscreenBtn{
+    background:#ffd700;
+}
+
+/* ==========================
+   LANDSCAPE MOBILE
+========================== */
+
+@media (orientation:landscape){
+
+    #lobby h1{
+        font-size:32px;
+        margin-bottom:12px;
+    }
+
+    .menu{
+        max-width:300px;
+    }
+
+    .menu button{
+        padding:10px;
+        margin:5px 0;
+        font-size:16px;
+    }
+
+    .playerInfo{
+        margin-top:12px;
+        font-size:16px;
+    }
+
+    #topBar{
+        min-height:45px;
+        padding:8px 15px;
+        font-size:14px;
+    }
+
+    #gameOver h1{
+        font-size:38px;
+        margin-bottom:10px;
+    }
+
+    #gameOver p{
+        font-size:17px;
+    }
+
+    #gameOver button{
+        padding:10px;
+        margin-top:8px;
+        font-size:16px;
+    }
+}
+
+/* ==========================
+   SMALL MOBILE
+========================== */
+
+@media (max-width:480px){
+
+    .gameTitle{
+        font-size:32px;
+    }
+
+    #lobby h1{
+        font-size:32px;
+    }
+
+    #topBar{
+        font-size:12px;
+        padding:10px 8px;
+    }
+
+    #gameOver h1{
+        font-size:38px;
+    }
+
+    #gameOver p{
+        font-size:18px;
+    }
+}
+
+/* Prevent selecting game elements */
+
+canvas,
+button,
+#gameScreen,
+#lobby{
+    -webkit-user-select:none;
+    user-select:none;
+}
+
+/* Fullscreen compatibility */
+
+:fullscreen{
+    width:100%;
+    height:100%;
+}
+
+:-webkit-full-screen{
+    width:100%;
+    height:100%;
+  }
+
